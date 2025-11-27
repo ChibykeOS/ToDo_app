@@ -1,0 +1,29 @@
+{% extends 'todo_app/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Todo List</h1>
+    <a href="{% url 'todo_create' %}" class="btn btn-primary">Add Todo</a>
+</div>
+
+<div class="list-group">
+    {% for todo in todos %}
+    <div class="list-group-item d-flex justify-content-between align-items-center {% if todo.is_resolved %}list-group-item-success{% endif %}">
+        <div>
+            <h5 class="mb-1">{{ todo.title }}</h5>
+            <p class="mb-1">{{ todo.description }}</p>
+            <small>Due: {{ todo.due_date|default:"No due date" }}</small>
+        </div>
+        <div>
+            {% if not todo.is_resolved %}
+            <a href="{% url 'todo_resolve' todo.pk %}" class="btn btn-sm btn-success">Resolve</a>
+            {% endif %}
+            <a href="{% url 'todo_update' todo.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+            <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-sm btn-danger">Delete</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No todos yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
